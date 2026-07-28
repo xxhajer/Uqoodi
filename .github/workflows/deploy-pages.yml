@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: 22
       - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile
+        run: pnpm install --no-frozen-lockfile --filter "@workspace/contract-analyzer..."
       - name: Build contract-analyzer
         env:
           BASE_PATH: /Uqoodi/
