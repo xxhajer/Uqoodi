@@ -17,6 +17,19 @@ async function seedAdminUser() {
       });
       logger.info("Admin user 'nasser' created");
     }
+
+    const [existingManager] = await db
+      .select()
+      .from(usersTable)
+      .where(eq(usersTable.username, "hajer"));
+    if (!existingManager) {
+      await db.insert(usersTable).values({
+        username: "hajer",
+        password: "123456",
+        role: "manager",
+      });
+      logger.info("Manager user 'hajer' created");
+    }
   } catch (err) {
     logger.warn({ err }, "Could not seed admin user");
   }
