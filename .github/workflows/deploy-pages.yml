@@ -33,7 +33,7 @@ jobs:
       - name: Build contract-analyzer
         env:
           BASE_PATH: /Uqoodi/
-        run: pnpm --filter @workspace/contract-analyzer... run build --if-present
+        run: pnpm --filter @workspace/contract-analyzer... run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: artifacts/contract-analyzer/dist/public
