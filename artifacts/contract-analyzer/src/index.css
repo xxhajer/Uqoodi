@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-primary-border: var(--sidebar-primary-border);
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-accent-border: var(--sidebar-accent-border);
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --font-sans: 'IBM Plex Sans Arabic', sans-serif;
+  --font-serif: 'IBM Plex Sans Arabic', sans-serif;
+  --font-mono: 'IBM Plex Sans Arabic', monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --button-outline: rgba(55, 65, 81, 0.12);
+  --badge-outline: rgba(55, 65, 81, 0.08);
+  --opaque-button-border-intensity: 9;
+  --elevate-1: rgba(0, 0, 0, 0.03);
+  --elevate-2: rgba(0, 0, 0, 0.06);
+
+  /* Background: White */
+  --background: 0 0% 100%;
+
+  /* Foreground: Charcoal Dark */
+  --foreground: 220 13% 18%;
+
+  /* Border: Light Gray Border */
+  --border: 220 13% 91%;
+
+  /* Cards: White */
+  --card: 0 0% 100%;
+  --card-foreground: 220 13% 18%;
+  --card-border: 220 13% 91%;
+
+  /* Popover */
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 13% 18%;
+  --popover-border: 220 13% 91%;
+
+  /* Primary: Charcoal */
+  --primary: 215 25% 27%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Secondary */
+  --secondary: 220 14% 96%;
+  --secondary-foreground: 215 25% 27%;
+
+  /* Muted */
+  --muted: 220 14% 96%;
+  --muted-foreground: 220 9% 46%;
+
+  /* Accent: Soft Gold */
+  --accent: 43 72% 45%;
+  --accent-foreground: 0 0% 100%;
+
+  /* Destructive */
+  --destructive: 0 72% 42%;
+  --destructive-foreground: 0 0% 100%;
+
+  /* Input */
+  --input: 220 13% 91%;
+  --ring: 215 25% 27%;
+
+  --chart-1: 215 25% 27%;
+  --chart-2: 152 94% 30%;
+  --chart-3: 38 92% 50%;
+  --chart-4: 0 72% 42%;
+  --chart-5: 220 9% 46%;
+
+  --radius: .375rem;
+  --app-font-sans: 'IBM Plex Sans Arabic', sans-serif;
+  --app-font-serif: 'IBM Plex Sans Arabic', sans-serif;
+  --app-font-mono: 'IBM Plex Sans Arabic', monospace;
+
+  /* Sidebar fallback variables */
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 220 13% 18%;
+  --sidebar-border: 220 13% 91%;
+  --sidebar-primary: 215 25% 27%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 220 14% 96%;
+  --sidebar-accent-foreground: 215 25% 27%;
+  --sidebar-ring: 215 25% 27%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar for a refined look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(38 22% 78%);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(38 22% 65%);
+}
+
+/* Smooth page transitions */
+.page-fade {
+  animation: pageFadeIn 0.2s ease-out;
+}
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Blind / Accessibility Mode ─────────────────────────────────────── */
+
+/* Stronger focus rings for all interactive elements */
+.blind-mode *:focus-visible {
+  outline: 3px solid hsl(43 72% 55%) !important;
+  outline-offset: 3px !important;
+  border-radius: 4px !important;
+}
+
+/* High-contrast text and backgrounds */
+.blind-mode body {
+  background-color: #0a0f1e !important;
+  color: #f0f0f0 !important;
+}
+
+.blind-mode .bg-white,
+.blind-mode [class*="bg-white"] {
+  background-color: #111827 !important;
+  color: #f9fafb !important;
+}
+
+.blind-mode .bg-muted,
+.blind-mode [class*="bg-muted"] {
+  background-color: #1f2937 !important;
+}
+
+.blind-mode .text-muted-foreground {
+  color: #9ca3af !important;
+}
+
+.blind-mode .text-foreground {
+  color: #f9fafb !important;
+}
+
+.blind-mode .border-border,
+.blind-mode [class*="border-border"] {
+  border-color: #374151 !important;
+}
+
+/* High contrast table rows */
+.blind-mode tr:hover {
+  background-color: #1e3a5f !important;
+}
+
+/* Enlarged text for better readability */
+.blind-mode p,
+.blind-mode span,
+.blind-mode label,
+.blind-mode td,
+.blind-mode th {
+  font-size: 1.05em !important;
+  line-height: 1.7 !important;
+}
+
+/* Thicker borders on cards */
+.blind-mode .rounded-lg {
+  border-width: 2px !important;
+}
+
+/* Ensure buttons have enough contrast */
+.blind-mode button:not([style]) {
+  min-height: 40px;
+}
+
+/* Screen-reader only utility (already in Tailwind but ensure it's present) */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border-width: 0 !important;
+}
+
+.focus\:not-sr-only:focus {
+  position: fixed !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0.5rem 1rem !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  clip: auto !important;
+  white-space: normal !important;
+}
